@@ -1,21 +1,19 @@
 // client/eslint.config.js
 import js from '@eslint/js';
-import tseslint from 'typescript-eslint';
 import reactPlugin from 'eslint-plugin-react';
 import reactHooksPlugin from 'eslint-plugin-react-hooks';
 import prettierConfig from 'eslint-config-prettier';
 
-export default tseslint.config(
+export default [
   js.configs.recommended,
-  ...tseslint.configs.recommended,
   {
-    files: ['**/*.{ts,tsx}'],
+    files: ['**/*.{js,jsx}'],
     plugins: {
       react: reactPlugin,
       'react-hooks': reactHooksPlugin,
     },
     languageOptions: {
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      parserOptions: { ecmaFeatures: { jsx: true }, ecmaVersion: 'latest', sourceType: 'module' },
       globals: {
         browser: true,
         es2022: true,
@@ -28,10 +26,9 @@ export default tseslint.config(
       ...reactHooksPlugin.configs.recommended.rules,
       'react/react-in-jsx-scope': 'off',
       'react/prop-types': 'off',
-      '@typescript-eslint/no-explicit-any': 'warn',
       'no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
     },
   },
   prettierConfig,
-  { ignores: ['node_modules/', 'dist/', 'build/', '*.config.*', 'vite-env.d.ts'] }
-);
+  { ignores: ['node_modules/', 'dist/', 'build/', '*.config.*'] },
+];
