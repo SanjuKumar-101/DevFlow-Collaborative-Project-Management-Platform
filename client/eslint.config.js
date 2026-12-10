@@ -1,5 +1,6 @@
 // client/eslint.config.js
 import js from '@eslint/js';
+import globals from 'globals';
 import reactPlugin from 'eslint-plugin-react';
 import reactHooksPlugin from 'eslint-plugin-react-hooks';
 import prettierConfig from 'eslint-config-prettier';
@@ -15,10 +16,9 @@ export default [
     languageOptions: {
       parserOptions: { ecmaFeatures: { jsx: true }, ecmaVersion: 'latest', sourceType: 'module' },
       globals: {
-        browser: true,
+        ...globals.browser,
         es2022: true,
         React: 'writable',
-        document: 'readonly',
       },
     },
     settings: { react: { version: '18.3' } },
