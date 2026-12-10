@@ -9,7 +9,11 @@
     "test": "npm run test --workspaces --if-present",
     "db:generate": "npm run db:generate -w server",
     "db:migrate": "npm run db:migrate -w server",
-    "db:studio": "npm run db:studio -w server"
+    "db:studio": "npm run db:studio -w server",
+    "lint": "npm run lint --workspaces",
+    "lint:fix": "npm run lint:fix --workspaces",
+    "format": "npm run format --workspaces",
+    "format:fix": "npm run format:fix --workspaces"
   },
   "devDependencies": { "concurrently": "^9.1.2" }
 }
