@@ -34,7 +34,9 @@ function isLocalHostname(hostname) {
 function isValidHttpUrl(value) {
   try {
     const parsed = new URL(value);
-    return (parsed.protocol === 'http:' || parsed.protocol === 'https:') && Boolean(parsed.hostname);
+    return (
+      (parsed.protocol === 'http:' || parsed.protocol === 'https:') && Boolean(parsed.hostname)
+    );
   } catch {
     return false;
   }
@@ -63,7 +65,7 @@ function getJwtSecretError(secret, isProduction) {
     return 'is too repetitive; use a high-entropy random secret';
   }
 
-  const matchedWeakPattern = PLACEHOLDER_SECRET_PATTERNS.some((pattern) => {
+  const matchedWeakPattern = PLACEHOLDER_SECRET_PATTERNS.some(pattern => {
     if (!isProduction && pattern.source === '^replace_this_') return false;
     return pattern.test(secret);
   });
@@ -105,17 +107,17 @@ export function validateEnv(rawEnv = process.env) {
     NODE_ENV: z
       .string()
       .default('development')
-      .refine((val) => VALID_NODE_ENVS.includes(val), {
+      .refine(val => VALID_NODE_ENVS.includes(val), {
         message: `must be one of: ${VALID_NODE_ENVS.join(', ')}`,
       }),
     PORT: z
       .string()
       .default('5000')
-      .refine((val) => /^\d+$/.test(val.trim()), {
+      .refine(val => /^\d+$/.test(val.trim()), {
         message: 'must be an integer between 1 and 65535',
       })
-      .transform((val) => Number(val.trim()))
-      .refine((num) => Number.isInteger(num) && num >= 1 && num <= 65535, {
+      .transform(val => Number(val.trim()))
+      .refine(num => Number.isInteger(num) && num >= 1 && num <= 65535, {
         message: 'must be an integer between 1 and 65535',
       }),
     CLIENT_URL: z
@@ -179,10 +181,10 @@ export function validateEnv(rawEnv = process.env) {
     JWT_EXPIRES_IN: z
       .string()
       .default('1d')
-      .refine((val) => DURATION_PATTERN.test(val.trim()), {
+      .refine(val => DURATION_PATTERN.test(val.trim()), {
         message: 'must be a positive duration (e.g. 15m, 1d, 7d) or seconds',
       })
-      .transform((val) => val.trim()),
+      .transform(val => val.trim()),
   });
 
   const result = schema.safeParse(normalizedInput);

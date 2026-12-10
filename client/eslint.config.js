@@ -18,6 +18,7 @@ export default [
         browser: true,
         es2022: true,
         React: 'writable',
+        document: 'readonly',
       },
     },
     settings: { react: { version: '18.3' } },

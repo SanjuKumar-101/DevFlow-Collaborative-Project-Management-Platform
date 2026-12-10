@@ -19,6 +19,7 @@ export default [
         module: 'readonly',
         require: 'readonly',
         exports: 'readonly',
+        URL: 'readonly',
       },
     },
     rules: {
